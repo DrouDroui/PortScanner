@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<title>Port Scanner</title>
+
+<form action="/upload" method="POST">
+
+IP:
+<input name="ip" placeholder="127.0.0.1">
+
+<label for="localcheck">
+Local scan
+<input type="checkbox" name="localcheck">
+</label>
+
+<br>Port à ouvrir localement:
+<input name="port2open" placeholder="4444">
+
+<br>Start port:
+<input name="start" required>
+
+<br>End port:
+<input name="end" required>
+
+<br><button type="submit">SCAN</button>
+</form>

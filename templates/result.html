@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Résultat Scan</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Résultat du scan</h1>
+
+<p>IP scannée : {{ ip }}</p>
+<p>Ports : {{ start_port }} → {{ end_port }}</p>
+
+{% if port2open %} <!-- semblant de python; jinja2 permetant d'afficher le html selon a conditionnelle-->
+<p>Port ouvert localement : {{ port2open }}</p>
+{% endif %}
+
+<h2>Ports ouverts détectés :</h2>
+
+{% if portsouverts %}
+<ul>
+{% for port in portsouverts %}
+<li>Port {{ port }} ouvert</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>Aucun port ouvert trouvé</p>
+{% endif %}
+
+<a href="/">Retour</a>
+
+</body>
+</html>
